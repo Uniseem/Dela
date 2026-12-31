@@ -42,6 +42,8 @@ foreach ($arch in 'amd64','arm64') {
   $dst="dist/win-unpacked/resources/dela-helper/dela-helper-linux-$arch"
   if ((Get-FileHash $src).Hash -ne (Get-FileHash $dst).Hash) { throw "Helper mismatch $arch" }
 }
+& .\dist\win-unpacked\Dela.exe --smoke-test
+Check-Exit
 Copy-Item "dist/Dela-$version-win-x64.exe","dist/Dela-$version-win-x64.exe.blockmap" release-files/
 if ($version -notmatch '-') { Copy-Item dist/latest.yml release-files/ }
 if (-not (Get-ChildItem -File -Recurse release-files)) { throw "Missing release files" }
